@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Be My Valentine?</title>
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      background: red; /* Full screen red */
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      text-align: center;
+      overflow: hidden;
+    }
+    h1 {
+      color: white;
+      font-size: 3em;
+      margin-top: 100px;
+    }
+    .btn {
+      padding: 15px 30px;
+      margin: 20px;
+      font-size: 1.2em;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    #yes {
+      background-color: white;
+      color: red;
+    }
+    #no {
+      background-color: white;
+      color: red;
+      position: absolute;
+    }
+    .heart {
+      position: fixed;
+      bottom: -20px;
+      font-size: 24px;
+      animation: floatUp 6s linear forwards;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-100vh) scale(1.5); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <h1>Will you be my Valentine? ❤️</h1>
+  <button id="yes" class="btn">Yes!</button>
+  <button id="no" class="btn">No</button>
+
+  <!-- Background music (will play after click) -->
+  <audio id="bgMusic" src="song.mp3" loop></audio>
+
+  <script>
+    const noBtn = document.getElementById('no');
+    const yesBtn = document.getElementById('yes');
+    const bgMusic = document.getElementById('bgMusic');
+
+    // Make the "No" button run away when hovered
+    noBtn.addEventListener('mouseover', () => {
+      const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+      const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+      noBtn.style.left = x + 'px';
+      noBtn.style.top = y + 'px';
+    });
+
+    // Celebration when "Yes" is clicked
+    yesBtn.addEventListener('click', () => {
+      document.body.innerHTML = `
+        <h1 style="color:white;margin-top:100px;">Yay! 💕 I knew you'd say yes!</h1>
+        <p style="color:white;font-size:1.5em;margin:40px;">
+          Mesa ❤️, from the moment you came into my life 💕, you’ve filled my days with joy 🌹, laughter 😍, and warmth 💖. 
+          Valentine’s Day feels like the perfect time to tell you how much you mean to me 💘 — your kindness, your smile, 
+          and the way you make even ordinary moments feel magical ✨. I’d be so honored if you’d be my Valentine 💞, 
+          because with you, every day feels like a celebration of love ❤️.
+        </p>
+      `;
+
+      // Start floating hearts
+      setInterval(createHeart, 500);
+
+      // Play background music (guaranteed after click)
+      bgMusic.play();
+    });
+
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.style.left = Math.random() * window.innerWidth + 'px';
+      heart.innerHTML = '❤️';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 6000);
+    }
+  </script>
+</body>
+</html>
